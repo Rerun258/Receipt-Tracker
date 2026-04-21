@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Receipt_Tracker.AllReceiptsPage"
+             Title="All Receipts">
+   <Grid RowDefinitions="Auto, *">
+      <Button Text="Sync Cloud" Clicked="OnSyncClicked" Margin="10" />
+
+      <CollectionView Grid.Row="1" 
+                      x:Name="ReceiptsCollection" 
+                      Margin="10"
+                      SelectionMode="Single"
+                      SelectionChanged="OnReceiptSelected">
+         <CollectionView.ItemTemplate>
+            <DataTemplate>
+               <Border Stroke="Gray" StrokeShape="RoundRectangle 8" Margin="0,5" Padding="15">
+                  <HorizontalStackLayout Spacing="20">
+                     <VerticalStackLayout WidthRequest="220">
+                        <Label Text="{Binding StoreName}" FontAttributes="Bold" FontSize="18" />
+                        <Label Text="{Binding PurchaseDate, StringFormat='{0:MMMM dd, yyyy}'}" 
+                               TextColor="DimGray" FontSize="12" />
+                     </VerticalStackLayout>
+                     <Label Text="{Binding TotalAmount, StringFormat='${0:F2}'}" 
+                            TextColor="DarkGreen" FontAttributes="Bold" FontSize="20" VerticalOptions="Center" />
+                  </HorizontalStackLayout>
+               </Border>
+            </DataTemplate>
+         </CollectionView.ItemTemplate>
+      </CollectionView>
+   </Grid>
+</ContentPage>

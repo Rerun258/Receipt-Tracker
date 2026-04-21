@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="Receipt_Tracker.MainPage">
+
+   <VerticalStackLayout Spacing="20" Padding="30">
+      <toolkit:CameraView 
+             x:Name="MainCamera"
+             MediaCaptured="OnMediaCaptured" 
+             HorizontalOptions="Center"
+             HeightRequest="400" WidthRequest="300" />
+
+      <Button Text="Start Scan" Clicked="OnStartClicked" />
+      <Button Text="Stop Scan" Clicked="OnStopClicked" />
+
+      <Label x:Name="StatusLabel" Text="Ready" HorizontalOptions="Center" />
+      <Button Text="View All Receipts"
+        Clicked="OnViewAllReceiptsClicked"
+        BackgroundColor="Gray"
+        TextColor="White"
+        Margin="20" />
+   </VerticalStackLayout>
+</ContentPage>

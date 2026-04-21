@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Receipt_Tracker.ReceiptView"
+             Title="Receipt Detail">
+
+   <Grid RowDefinitions="*, Auto" Padding="20">
+
+      <VerticalStackLayout Grid.Row="0" Spacing="15">
+         <Label Text="{Binding StoreName}" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+         <Label Text="{Binding PurchaseDate, StringFormat='{0:MMMM dd, yyyy}'}" HorizontalOptions="Center" TextColor="Gray" />
+
+         <BoxView HeightRequest="1" Color="LightGray" Margin="0,10" />
+
+         <CollectionView ItemsSource="{Binding Items}">
+            <CollectionView.ItemTemplate>
+               <DataTemplate>
+                  <Grid ColumnDefinitions="*, Auto" Padding="0,5">
+                     <Label Text="{Binding Description}" FontSize="16" />
+                     <Label Grid.Column="1" Text="{Binding Price, StringFormat='${0:F2}'}" FontSize="16" FontAttributes="Bold" />
+                  </Grid>
+               </DataTemplate>
+            </CollectionView.ItemTemplate>
+         </CollectionView>
+
+         <BoxView HeightRequest="1" Color="LightGray" Margin="0,10" />
+
+         <HorizontalStackLayout HorizontalOptions="End" Spacing="10">
+            <Label Text="Tax:" VerticalOptions="Center" />
+            <Label Text="{Binding Tax, StringFormat='${0:F2}'}" FontSize="18" />
+         </HorizontalStackLayout>
+
+         <HorizontalStackLayout HorizontalOptions="End" Spacing="10">
+            <Label Text="Total:" FontAttributes="Bold" FontSize="20" VerticalOptions="Center" />
+            <Label Text="{Binding TotalAmount, StringFormat='${0:F2}'}" FontSize="24" FontAttributes="Bold" TextColor="DarkGreen" />
+         </HorizontalStackLayout>
+      </VerticalStackLayout>
+
+      <Button Grid.Row="1"
+                Text="Delete Receipt"
+                BackgroundColor="Crimson"
+                TextColor="White"
+                Clicked="OnDeleteClicked"
+                Margin="0,20,0,0" />
+   </Grid>
+</ContentPage>
