@@ -9,6 +9,7 @@ using Microsoft.Maui.Controls;
 
 namespace Receipt_Tracker
 {
+   // This class handles the core logic of parsing receipt images using the Gemini API
    public class ReceiptParser
    {
       public async Task<string> Receiptreading(List<byte[]> Images)
